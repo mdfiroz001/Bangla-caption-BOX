@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bangla Caption Box - Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+/* Light Theme Variables */
+--primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+--bg-color: #f8fafc;
+--card-bg: #ffffff;
+--text-primary: #1e293b;
+--text-secondary: #64748b;
+--border-color: #e2e8f0;
+--accent-color: #7c3aed;
+--success-color: #10b981;
+--danger-color: #ef4444; /* For favorite active */
+--input-bg: #f1f5f9; /* For comment input */
+--comment-text: #374151; /* Darker text for comments */
+
+/* Shadows */
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow-md: 0 4px 8px -2px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+        --shadow-lg: 0 10px 20px -5px rgb(0 0 0 / 0.1), 0 44px 6px -2px rgb(0 0 0 / 0.05);
+        --shadow-hover: 0 15px 30px -8px rgb(0 0 0 / 0.15), 0 6px 10px -3px rgb(0 0 0 / 0.08);
+        --shadow-glow: 0 0 20px rgba(124, 58, 237, 0.3);
+        
+        --radius: 20px;
+        --button-radius: 12px; 
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .dark-mode {
+        /* Dark Theme Variables */
+        --bg-color: #0f172a;
+        --card-bg: #1e293b;
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --border-color: #334155;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+        --shadow-md: 0 4px 8px -2px rgb(0 0 0 / 0.4);
+        --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.5);
+        --shadow-hover: 0 25px 50px -12px rgb(0 0 0 / 0.6);
+        --input-bg: #334155;
+        --comment-text: #e2e8f0;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-primary);
+        transition: background-color 0.4s ease, color 0.4s ease;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    body.menu-open {
+        overflow: hidden; /* Prevent scrolling when sidebar is open */
+    }
+
+    /* Header Section */
+    header {
+        position: relative;
+        background: var(--primary-gradient);
+        padding: 4rem 1.5rem 6rem;
+        text-align: center;
+        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 40px;
+        color: white;
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Abstract decorative circles in header */
+    header::before, header::after {
+        content: '';
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        animation: rotateBg 20s linear infinite;
+    }
+    header::before { width: 300px; height: 300px; top: -100px; left: -100px; }
+    header::after { width: 200px; height: 200px; bottom: -50px; right: -50px; animation-delay: -10s; }
+
+    @keyframes rotateBg {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .header-top {
+        width: 100%;
+        max-width: 800px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: absolute;
+        top: 1.5rem;
+        padding: 0 1.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .header-content {
+        position: relative;
+        z-index: 10;
+        max-width: 800px;
+        margin: 0 auto;
+        width: 100%; 
+        padding-top: 2rem; 
+    }
+
+    h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        letter-spacing: -1px;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+        font-weight: 300;
+        opacity: 0.9;
+    }
+
+    /* Hamburger Menu Icon */
+    .hamburger-menu {
+        width: 30px;
+        height: 25px;
+        position: relative;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        z-index: 100;
+        transition: var(--transition);
+    }
+
+    .hamburger-menu span {
+        display: block;
+        width: 100%;
+        height: 3px;
+        background-color: white;
+        border-radius: 2px;
+        transition: var(--transition);
+    }
+
+    .hamburger-menu.active span:nth-child(1) { transform: translateY(11px) rotate(45deg); }
+    .hamburger-menu.active span:nth-child(2) { opacity: 0; }
+    .hamburger-menu.active span:nth-child(3) { transform: translateY(-11px) rotate(-45deg); }
+
+    /* Theme Toggle Button */
+    .theme-toggle {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        color: white;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        z-index: 100;
+    }
+
+    .theme-toggle:hover {
+        transform: rotate(15deg) scale(1.1);
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* User Auth Buttons */
+    .auth-buttons {
+        display: flex;
+        gap: 0.5rem;
+        z-index: 100;
+    }
+
+    .auth-buttons button {
+        padding: 0.6rem 1rem;
+        border-radius: var(--button-radius);
+        border: none;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        color: white;
+        font-family: inherit;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .auth-buttons button:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+    }
+
+    .user-info-display {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: white;
+        font-weight: 500;
+        z-index: 100;
+    }
+
+    .user-info-display button {
+        padding: 0.6rem 1rem;
+        border-radius: var(--button-radius);
+        border: none;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        color: white;
+        font-family: inherit;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .user-info-display button:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+    }
+
+
+    /* Sidebar Menu */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -300px; 
+        width: 280px;
+        height: 100vh;
+        background-color: var(--card-bg);
+        box-shadow: var(--shadow-lg);
+        padding: 2rem 1rem;
+        transition: left 0.4s ease-in-out;
+        z-index: 99;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        border-right: 1px solid var(--border-color);
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .sidebar h2 {
+        color: var(--accent-color);
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 1rem;
+    }
+
+    .sidebar-menu-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.8rem 1rem;
+        border-radius: var(--button-radius);
+        color: var(--text-primary);
+        text-decoration: none;
+        font-weight: 500;
+        transition: var(--transition);
+        cursor: pointer;
+        background: var(--bg-color);
+        box-shadow: var(--shadow-sm);
+        position: relative;
+        transform-style: preserve-3d;
+    }
+
+    .sidebar-menu-item:hover {
+        background: rgba(124, 58, 237, 0.1);
+        color: var(--accent-color);
+        transform: translateY(-3px) translateZ(5px); /* 4D effect */
+        box-shadow: var(--shadow-md);
+    }
+
+    .sidebar-menu-item svg {
+        width: 20px;
+        height: 20px;
+        color: var(--text-secondary);
+        transition: var(--transition);
+    }
+    .sidebar-menu-item:hover svg {
+        color: var(--accent-color);
+    }
+
+    /* Overlay for sidebar and modals */
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 98;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s ease;
+    }
+    .overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Main Content Container */
+    .container {
+        max-width: 1200px;
+        margin: -3.5rem auto 2rem;
+        padding: 0 1.5rem;
+        position: relative;
+        z-index: 20;
+    }
+
+    /* Search Section */
+    .search-container {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto 2.5rem;
+        position: relative;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 1.2rem 1.5rem 1.2rem 3.5rem;
+        border-radius: 50px;
+        border: 2px solid transparent;
+        background: var(--card-bg);
+        color: var(--text-primary);
+        font-size: 1rem;
+        font-family: inherit;
+        box-shadow: var(--shadow-lg);
+        transition: var(--transition);
+    }
+
+    .search-input:focus {
+        outline: none;
+        border-color: var(--accent-color);
+        box-shadow: var(--shadow-glow);
+        transform: translateY(-2px);
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 1.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-secondary);
+        font-size: 1.2rem;
+        pointer-events: none;
+    }
+
+    /* Filter Categories */
+    .categories-wrapper {
+        display: flex;
+        justify-content: center;
+        gap: 12px; 
+        flex-wrap: wrap;
+        margin-bottom: 3rem;
+        background: var(--card-bg);
+        border-radius: var(--radius);
+        padding: 1.2rem 1rem; 
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-color);
+    }
+
+    .cat-btn {
+        padding: 0.8rem 1.6rem; 
+        border-radius: 50px; 
+        border: 1px solid var(--border-color);
+        background: var(--bg-color); 
+        color: var(--text-secondary);
+        font-family: inherit;
+        font-weight: 500;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: var(--shadow-sm);
+        position: relative;
+        transform-style: preserve-3d;
+        perspective: 1000px; /* For the 3D effect */
+    }
+
+    .cat-btn:hover {
+        transform: translateY(-3px) translateZ(5px) rotateX(2deg); /* 4D effect */
+        color: var(--accent-color);
+        border-color: var(--accent-color);
+        box-shadow: var(--shadow-md);
+        background: rgba(124, 58, 237, 0.05); 
+    }
+
+    .cat-btn.active {
+        background: var(--accent-color);
+        color: white;
+        border-color: var(--accent-color);
+        box-shadow: var(--shadow-glow);
+        transform: scale(1.05) translateZ(10px); /* More pronounced active state */
+    }
+    
+    .cat-btn[data-cat="Favorites"].active {
+        background: var(--danger-color);
+        border-color: var(--danger-color);
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+    }
+
+
+    /* Grid Layout */
+    .caption-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 2rem;
+    }
+
+    /* Card Design */
+    .card {
+        background: var(--card-bg);
+        border-radius: var(--radius);
+        padding: 2rem;
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-hover); /* Enhanced hover shadow */
+        border-color: rgba(124, 58, 237, 0.3);
+    }
+
+    .card-body {
+        margin-bottom: 1.5rem;
+    }
+
+    .quote-icon {
+        font-size: 2.2rem; 
+        color: var(--accent-color);
+        opacity: 0.2;
+        font-family: serif;
+        line-height: 1;
+        margin-bottom: 0.5rem;
+    }
+
+    .card-text {
+        font-family: 'Hind Siliguri', sans-serif;
+        font-size: 1.25rem; 
+        line-height: 1.8; 
+        color: var(--text-primary);
+        font-weight: 600; 
+    }
+
+    .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .badge {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 0.4rem 0.8rem;
+        border-radius: 8px;
+        background: rgba(124, 58, 237, 0.1);
+        color: var(--accent-color);
+    }
+
+    .card-actions {
+        display: flex;
+        gap: 0.75rem; 
+    }
+
+    .action-btn {
+        background: var(--bg-color); 
+        border: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center; /* Center content */
+        gap: 6px;
+        transition: var(--transition);
+        padding: 0.6rem 1rem; 
+        border-radius: var(--button-radius);
+        box-shadow: var(--shadow-sm);
+        position: relative;
+        transform-style: preserve-3d;
+        perspective: 800px;
+    }
+
+    .action-btn:hover {
+        background: rgba(124, 58, 237, 0.1);
+        color: var(--accent-color);
+        border-color: var(--accent-color);
+        transform: translateY(-2px) translateZ(4px) rotateX(2deg); /* 4D effect */
+        box-shadow: var(--shadow-md);
+    }
+
+    .action-btn.copy-btn.copied {
+        background: var(--success-color);
+        color: white;
+        border-color: var(--success-color);
+        box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+        transform: translateY(0) translateZ(0) scale(1.05); /* Pop effect on copy */
+    }
+    .action-btn.copy-btn.copied:hover {
+        background: var(--success-color);
+        color: white;
+        border-color: var(--success-color);
+        transform: translateY(0) translateZ(0) scale(1.05); /* Maintain pop */
+    }
+
+    .action-btn.favorite-btn.active {
+        color: white;
+        background: var(--danger-color);
+        border-color: var(--danger-color);
+        box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+        transform: translateY(0) translateZ(0) scale(1.05); /* Pop effect on favorite */
+    }
+    .action-btn.favorite-btn.active:hover {
+        background: var(--danger-color);
+        color: white;
+        border-color: var(--danger-color);
+        transform: translateY(0) translateZ(0) scale(1.05); /* Maintain pop */
+    }
+    .action-btn svg {
+        width: 18px; 
+        height: 18px;
+        flex-shrink: 0; 
+    }
+
+    /* Comment Section Styles */
+    .comment-section {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-color);
+        display: none; 
+    }
+    .comment-section.active {
+        display: block;
+    }
+
+    .comment-toggle-btn {
+        display: flex; 
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 100%;
+        text-align: center;
+        padding: 0.8rem;
+        margin-top: 1.2rem; 
+        border-radius: var(--button-radius);
+        background: var(--bg-color);
+        color: var(--text-secondary);
+        border: 1px solid var(--border-color);
+        cursor: pointer;
+        font-family: inherit;
+        font-weight: 500;
+        font-size: 0.95rem; 
+        transition: var(--transition);
+        box-shadow: var(--shadow-sm);
+        position: relative;
+        transform-style: preserve-3d;
+        perspective: 800px;
+    }
+    .comment-toggle-btn:hover {
+        background: rgba(124, 58, 237, 0.1);
+        color: var(--accent-color);
+        border-color: var(--accent-color);
+        transform: translateY(-2px) translateZ(4px) rotateX(2deg); /* 4D effect */
+        box-shadow: var(--shadow-md);
+    }
+    .comment-toggle-btn svg {
+        width: 18px;
+        height: 18px;
+        transition: var(--transition);
+    }
+    .comment-toggle-btn:hover svg {
+        color: var(--accent-color);
+    }
+
+
+    .comments-list {
+        list-style: none;
+        padding: 0;
+        margin-top: 1rem;
+        max-height: 200px; 
+        overflow-y: auto;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 1rem;
+    }
+
+    .comment-item {
+        background: var(--input-bg);
+        padding: 0.7rem 1rem;
+        border-radius: 8px;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+        color: var(--comment-text);
+        box-shadow: var(--shadow-sm);
+    }
+    .comment-item small {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+        margin-top: 0.2rem;
+    }
+
+    .comment-input-area {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .comment-input {
+        flex-grow: 1;
+        padding: 0.8rem 1rem;
+        border-radius: var(--button-radius);
+        border: 1px solid var(--border-color);
+        background: var(--input-bg);
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: 0.9rem;
+        resize: vertical;
+        min-height: 40px;
+        max-height: 100px;
+        transition: var(--transition);
+    }
+    .comment-input:focus {
+        outline: none;
+        border-color: var(--accent-color);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .post-comment-btn {
+        padding: 0.8rem 1.2rem;
+        border-radius: var(--button-radius);
+        background: var(--accent-color);
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: var(--transition);
+        position: relative;
+        transform-style: preserve-3d;
+        perspective: 800px;
+    }
+    .post-comment-btn:hover:not(:disabled) {
+        background: #6d28d9; 
+        transform: translateY(-2px) translateZ(4px) rotateX(2deg); /* 4D effect */
+        box-shadow: var(--shadow-md);
+    }
+    .post-comment-btn:disabled {
+        background: #a78bfa;
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+
+    /* Animation Keyframes */
+    @keyframes fadeUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .no-results {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 4rem;
+        color: var(--text-secondary);
+    }
+
+    .no-results p {
+        font-size: 1.2rem;
+        margin-top: 1rem;
+    }
+
+    .emoji-large {
+        font-size: 3rem;
+        display: block;
+        margin-bottom: 1rem;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    /* New styles for info sections */
+    .info-section {
+        background: var(--card-bg);
+        border-radius: var(--radius);
+        padding: 2rem;
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-color);
+        margin-top: 2rem;
+        color: var(--text-primary);
+        line-height: 1.6;
+    }
+    .info-section h2 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        color: var(--accent-color);
+        text-align: center;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 1rem;
+    }
+    .info-section h3 {
+        font-size: 1.2rem;
+        margin-top: 1.5rem;
+        margin-bottom: 0.8rem;
+        color: var(--text-primary);
+    }
+    .info-section p, .info-section ul {
+        margin-bottom: 1rem;
+        color: var(--text-secondary);
+    }
+    .info-section ul {
+        list-style: disc;
+        margin-left: 1.5rem;
+        padding-left: 0;
+    }
+    .info-section ul li {
+        margin-bottom: 0.5rem;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    /* New: For Admin Replies in User Panel */
+    .comment-item.admin-reply {
+        margin-left: 25px; /* Indent replies */
+        background: var(--input-bg);
+        border-left: 3px solid var(--accent-color);
+        padding-left: 1rem;
+        font-size: 0.85rem;
+    }
+    .comment-item.admin-reply strong {
+        color: var(--accent-color); /* Highlight admin name */
+    }
+    .comment-item.admin-reply small {
+        color: var(--text-secondary);
+    }
+
+    /* Auth Modal Styling - Enhanced */
+    .auth-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7); /* Darker overlay */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease;
+    }
+
+    .auth-modal.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .auth-modal-content {
+        background: var(--card-bg);
+        padding: 2.5rem; /* Increased padding */
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-lg), 0 0 30px rgba(124, 58, 237, 0.4); /* Enhanced shadow with glow */
+        width: 90%;
+        max-width: 450px; /* Slightly wider */
+        transform: translateY(-20px) scale(0.95); /* Initial animation state */
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+        position: relative;
+        border: 1px solid var(--border-color); /* Subtle border */
+    }
+
+    .auth-modal.active .auth-modal-content {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+
+    .auth-modal-content h2 {
+        text-align: center;
+        margin-bottom: 2rem; /* More space */
+        color: var(--accent-color);
+        font-size: 2rem; /* Larger title */
+        font-weight: 700;
+    }
+
+    .auth-form-group {
+        margin-bottom: 1.2rem; /* Consistent spacing */
+    }
+
+    .auth-form-group label {
+        display: block;
+        margin-bottom: 0.6rem;
+        color: var(--text-secondary);
+        font-weight: 600; /* Bolder label */
+        font-size: 0.95rem;
+    }
+
+    .auth-form-group input {
+        width: 100%;
+        padding: 1rem 1.2rem; /* Larger input padding */
+        border-radius: var(--button-radius);
+        border: 1px solid var(--border-color);
+        background: var(--input-bg);
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: 1rem;
+        transition: var(--transition);
+        box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); /* Inner shadow for depth */
+    }
+
+    .auth-form-group input:focus {
+        outline: none;
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25); /* Focus glow */
+        background: var(--card-bg); /* Lighter background on focus */
+    }
+
+    .auth-error {
+        color: var(--danger-color);
+        font-size: 0.9rem;
+        margin-top: 0.8rem;
+        text-align: center;
+        font-weight: 500;
+    }
+
+    .auth-modal-content button[type="submit"] {
+        width: 100%;
+        padding: 1.2rem; /* Larger button */
+        border-radius: var(--button-radius);
+        background: var(--primary-gradient); /* Gradient background */
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        font-weight: 700; /* Bolder text */
+        font-size: 1.1rem;
+        margin-top: 2rem; /* More space */
+        transition: var(--transition);
+        box-shadow: var(--shadow-md);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    .auth-modal-content button[type="submit"]:hover {
+        background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 50%, #6366f1 100%); /* Shifted gradient on hover */
+        box-shadow: var(--shadow-lg), 0 0 25px rgba(124, 58, 237, 0.5); /* Stronger hover shadow */
+        transform: translateY(-3px) scale(1.01);
+    }
+    .auth-modal-content button[type="submit"]:disabled {
+        background: var(--text-secondary); /* Greyed out when disabled */
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .auth-switch-text {
+        text-align: center;
+        margin-top: 1.5rem; /* More space */
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+    }
+
+    .auth-switch-text a {
+        color: var(--accent-color);
+        text-decoration: none;
+        font-weight: 700; /* Bolder link */
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+    .auth-switch-text a:hover {
+        text-decoration: underline;
+        color: #6d28d9; /* Darker accent on hover */
+    }
+
+    .auth-modal-close {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: none;
+        border: none;
+        font-size: 1.8rem; /* Larger close icon */
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: color 0.3s ease, transform 0.3s ease;
+    }
+    .auth-modal-close:hover {
+        color: var(--danger-color);
+        transform: rotate(90deg);
+    }
+
+    /* Loading Spinner */
+    .loading-spinner {
+        border: 4px solid rgba(255, 255, 255, 0.3); /* White spinner for dark buttons */
+        border-left-color: white; /* White spinner color */
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        animation: spin 1s linear infinite;
+        display: inline-block;
+        vertical-align: middle;
+        margin-left: 0.5rem;
+        display: none; /* Hidden by default */
+    }
+
+    .loading-spinner.active {
+        display: inline-block;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        h1 { font-size: 2.2rem; }
+        header { padding-bottom: 5rem; }
+        .container { margin-top: -3rem; }
+        .categories-wrapper { 
+            justify-content: flex-start; 
+            overflow-x: auto; 
+            padding-bottom: 10px;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+        .categories-wrapper::-webkit-scrollbar { display: none; }
+        .cat-btn { flex: 0 0 auto; }
+        .card-text { font-size: 1.15rem; } 
+
+        .header-top { top: 1rem; padding: 0 1rem; }
+        .theme-toggle { width: 40px; height: 40px; font-size: 1rem; }
+        .hamburger-menu { width: 25px; height: 20px; }
+        .hamburger-menu.active span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+        .hamburger-menu.active span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
+        .auth-buttons button { padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+        .user-info-display { font-size: 0.9rem; }
+        .user-info-display button { padding: 0.5rem 0.8rem; font-size: 0.9rem; }
+
+        .auth-modal-content {
+            padding: 1.8rem;
+        }
+        .auth-modal-content h2 {
+            font-size: 1.8rem;
+        }
+        .auth-modal-content button[type="submit"] {
+            padding: 1rem;
+            font-size: 1rem;
+        }
+        .auth-modal-close {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<script>
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyDmvlDSzs2tjraLTbBDAraup6WcHcXw_x8",
+        authDomain: "reelogram-7f277.firebaseapp.com",
+        databaseURL: "https://reelogram-7f277-default-rtdb.firebaseio.com",
+        projectId: "reelogram-7f277",
+        storageBucket: "reelogram-7f277.firebasestorage.app",
+        messagingSenderId: "62226842606",
+        appId: "1:62226842606:web:f981027b0d1b9b6eb8c4ff",
+        measurementId: "G-EFN77T1909"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const database = firebase.database();
+
+    console.log("Firebase initialized!");
+</script>
+</head>
+<body>
+
+<header>
+    <div class="header-top">
+        <div class="hamburger-menu" id="hamburgerMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div id="authStatusContainer" class="auth-buttons">
+            <!-- Auth buttons or user info will be rendered here by JS -->
+            <button id="loginBtn">লগইন</button>
+            <button id="signupBtn">রেজিস্টার</button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Toggle Theme">🌙</button>
+    </div>
+    <div class="header-content">
+        <h1>Bangla Caption Box</h1>
+        <p class="subtitle">Elevate your posts with the perfect words</p>
+    </div>
+</header>
+
+<!-- Sidebar Menu -->
+<nav class="sidebar" id="sidebar">
+    <h2>মেনু</h2>
+    <a href="#" class="sidebar-menu-item" id="showAllCaptionsBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25a2.25 2.25 0 0 1-2.25 2.25h-2.25A2.25 2.25 0 0 1 13.5 8.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25h-2.25a2.25 2.25 0 0 1-2.25-2.25v-2.25Z" />
+        </svg>
+        সকল ক্যাপশন
+    </a>
+    <a href="#" class="sidebar-menu-item" id="showFavoritesBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+        </svg>
+        প্রিয় ক্যাপশন
+    </a>
+    <a href="#" class="sidebar-menu-item" id="helpLineBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.318a2.25 2.25 0 0 0-2.25-2.25h-.396a2.25 2.25 0 0 1-2.25-2.25V10.5a2.25 2.25 0 0 1 2.25-2.25h.396a2.25 2.25 0 0 0 2.25-2.25V4.5a2.25 2.25 0 0 0-2.25-2.25H17.25c-8.284 0-15 6.716-15 15Z" />
+        </svg>
+        হেল্পলাইন
+    </a>
+    <a href="#" class="sidebar-menu-item" id="policyBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25H6m3-10.5h3m-3 0H6m3 0V3m6 10.5V3m-3 4.5H9m3 0h3" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5a2.25 2.25 0 0 0 0 4.5h.75a2.25 2.25 0 0 0 2.25-2.25v-1.5a2.25 2.25 0 0 0-2.25-2.25H19.5" />
+        </svg>
+        গোপনীয়তা নীতি
+    </a>
+    <a href="#" class="sidebar-menu-item" id="rulesBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5-.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+        </svg>
+        ব্যবহার বিধি
+    </a>
+</nav>
+<div class="overlay" id="overlay"></div>
+
+<!-- Login/Registration Modal -->
+<div class="auth-modal" id="authModal">
+    <div class="auth-modal-content">
+        <button class="auth-modal-close" id="authModalClose">&times;</button>
+        <h2 id="authModalTitle">লগইন</h2>
+        <form id="authForm">
+            <div class="auth-form-group" id="nameFormGroup">
+                <label for="authName">আপনার নাম</label>
+                <input type="text" id="authName">
+            </div>
+            <div class="auth-form-group">
+                <label for="authEmail">ইমেইল</label>
+                <input type="email" id="authEmail" required>
+            </div>
+            <div class="auth-form-group">
+                <label for="authPassword">পাসওয়ার্ড</label>
+                <input type="password" id="authPassword" required>
+            </div>
+            <div class="auth-error" id="authError"></div>
+            <button type="submit" id="authSubmitBtn">
+                <span id="authSubmitText">লগইন করুন</span>
+                <div class="loading-spinner" id="authSpinner"></div>
+            </button>
+            <p class="auth-switch-text">
+                <span id="authSwitchPrompt">অ্যাকাউন্ট নেই?</span> 
+                <a href="#" id="authSwitchLink">রেজিস্টার করুন</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+<main class="container">
+    <!-- Search -->
+    <div id="searchContainer" class="search-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="ক্যাপশন খুঁজুন...">
+    </div>
+
+    <!-- Top Ad Display Area -->
+    <div id="adTopDisplayArea" style="margin-bottom: 2rem; text-align: center;">
+        <!-- Top Ad will be injected here -->
+    </div>
+
+    <!-- Categories -->
+    <div class="categories-wrapper" id="categoryContainer">
+        <button class="cat-btn active" data-cat="all">সব দেখান</button>
+        <!-- Categories will be dynamically generated here by JavaScript -->
+        <button class="cat-btn" data-cat="Favorites" id="favoritesFilterBtn">প্রিয় ✨</button>
+    </div>
+    
+    <!-- Middle Ad Display Area (e.g., between categories and captions) -->
+    <div id="adMiddleDisplayArea" style="margin-bottom: 2rem; text-align: center;">
+        <!-- Middle Ad will be injected here -->
+    </div>
+
+    <!-- Grid -->
+    <div id="captionGrid" class="caption-grid">
+        <!-- JavaScript will render cards here -->
+    </div>
+
+    <!-- Bottom Ad Display Area (e.g., below caption grid) -->
+    <div id="adBottomDisplayArea" style="margin-top: 2rem; margin-bottom: 2rem; text-align: center;">
+        <!-- Bottom Ad will be injected here -->
+    </div>
+
+    <!-- New Info Sections -->
+    <div id="helpLineSection" class="info-section hidden">
+        <h2>হেল্পলাইন</h2>
+        <p>যেকোনো সহায়তা বা প্রশ্নের জন্য, আমাদের সাথে যোগাযোগ করতে দ্বিধা করবেন না। আমাদের সহায়তা দল আপনাকে সাহায্য করার জন্য প্রস্তুত।</p>
+        <p><strong>ইমেইল:</strong> support@captionbox.com</p>
+        <p><strong>ফোন:</strong> +880-123-456789 (সকাল ৯টা - বিকাল ৫টা BDT, সোমবার থেকে শুক্রবার)</p>
+        <p>আমরা সকল প্রশ্নের উত্তর ২৪-৪৮ কার্যদিবসের মধ্যে দেওয়ার চেষ্টা করি।</p>
+    </div>
+
+    <div id="policySection" class="info-section hidden">
+        <h2>গোপনীয়তা নীতি</h2>
+        <p>আপনার গোপনীয়তা আমাদের কাছে অত্যন্ত গুরুত্বপূর্ণ। এই নীতিতে আমরা আপনার তথ্য কিভাবে পরিচালনা করি তা বর্ণনা করা হয়েছে।</p>
+        <h3>তথ্য সংগ্রহ:</h3>
+        <ul>
+            <li>আমরা আমাদের ব্যবহারকারীদের কাছ থেকে ব্যক্তিগতভাবে শনাক্তযোগ্য কোনো তথ্য (PII) সংগ্রহ করি না।</li>
+            <li>আপনার পছন্দের ক্যাপশন এবং মন্তব্যগুলি আপনার ডিভাইসের ব্রাউজারের লোকাল স্টোরেজে (localStorage) সংরক্ষিত হয়। <strong>(দ্রষ্টব্য: Firebase ইন্টিগ্রেশনের পরে এই বাক্যটি পরিবর্তিত হবে, এখন ডেটা Firebase এ থাকবে)</strong></li>
+            <li>আমরা ট্র্যাকিং উদ্দেশ্যে কুকিজ ব্যবহার করি না।</li>
+        </ul>
+        <h3>তথ্য ব্যবহার:</h3>
+        <ul>
+            <li>লোকাল স্টোরেজ ডেটা কেবল এই অ্যাপ্লিকেশনের মধ্যে আপনার ব্যবহারকারীর অভিজ্ঞতা বাড়ানোর জন্য ব্যবহৃত হয় (যেমন, আপনার পছন্দের ক্যাপশন, মন্তব্য মনে রাখা)। <strong>(দ্রষ্টব্য: Firebase ইন্টিগ্রেশনের পরে এই বাক্যটি পরিবর্তিত হবে, এখন Firebase ডেটা ব্যবহার করা হবে)</strong></li>
+            <li>এই ডেটা আমাদের সার্ভার বা কোনো তৃতীয় পক্ষের কাছে স্থানান্তরিত হয় না।</li>
+        </ul>
+        <h3>তথ্য সুরক্ষা:</h3>
+        <p>যেহেতু কোনো ব্যক্তিগত ডেটা সংগ্রহ বা স্থানান্তরিত হয় না, তাই ডেটা লঙ্ঘনের ঝুঁকি কমিয়ে আনা হয়। আপনার স্থানীয় ডেটা আপনার ডিভাইসের সুরক্ষা ব্যবস্থা দ্বারা সুরক্ষিত।</p>
+        <h3>নীতি পরিবর্তন:</h3>
+        <p>আমাদের গোপনীয়তা নীতিতে যেকোনো পরিবর্তন এই পৃষ্ঠায় আপডেট করা হবে। আমরা আপনাকে পর্যায়ক্রমে এই নীতি পর্যালোচনা করার জন্য উৎসাহিত করি।</p>
+    </div>
+
+    <div id="rulesSection" class="info-section hidden">
+        <h2>ব্যবহার বিধি</h2>
+        <p>সকল ব্যবহারকারীর জন্য একটি ইতিবাচক এবং সম্মানজনক পরিবেশ নিশ্চিত করতে, দয়া করে নিম্নলিখিত নিয়মাবলী মেনে চলুন:</p>
+        <ul>
+            <li><strong>শুধুমাত্র ব্যক্তিগত ব্যবহার:</strong> প্রদত্ত সকল ক্যাপশন সামাজিক মাধ্যম বা অন্যান্য প্ল্যাটফর্মে ব্যক্তিগত ব্যবহারের জন্য।</li>
+            <li><strong>কোনো বিদ্বেষপূর্ণ ব্যবহার নয়:</strong> বিদ্বেষপূর্ণ বক্তব্য, হয়রানি, মানহানি, বা অন্য কোনো অবৈধ বা অনুপযুক্ত সামগ্রীর জন্য ক্যাপশন ব্যবহার করবেন না।</li>
+            <li><strong>কপিরাইট সম্মান করুন:</strong> যদিও প্রদত্ত ক্যাপশনগুলি সাধারণত সর্বজনীন ব্যবহারের জন্য, যদি আপনি সেগুলিকে উল্লেখযোগ্যভাবে পরিবর্তন করেন তবে কোনো অন্তর্নিহিত বা সুস্পষ্ট কপিরাইটকে সম্মান করুন।</li>
+            <li><strong>দায়িত্বশীল ভাগাভাগি:</strong> দায়িত্বশীলভাবে এবং নৈতিকভাবে ক্যাপশন শেয়ার করুন।</li>
+            <li><strong>কোনো স্বয়ংক্রিয় অ্যাক্সেস নয়:</strong> এই অ্যাপ্লিকেশন থেকে ক্যাপশন অ্যাক্সেস বা ডাউনলোড করতে বট বা স্বয়ংক্রিয় স্ক্রিপ্ট ব্যবহার করবেন না।</li>
+        </ul>
+        <p>এই নিয়মাবলী লঙ্ঘনের ফলে অ্যাপ্লিকেশনে প্রবেশাধিকার সীমাবদ্ধ হতে পারে।</p>
+    </div>
+</main>
+
+<script>
+    // Element Selectors
+    const grid = document.getElementById('captionGrid');
+    const searchInput = document.getElementById('searchInput');
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Sidebar elements
+    const hamburgerMenu = document.getElementById('hamburgerMenu');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const showAllCaptionsBtn = document.getElementById('showAllCaptionsBtn');
+    const showFavoritesBtn = document.getElementById('showFavoritesBtn');
+    const helpLineBtn = document.getElementById('helpLineBtn');
+    const policyBtn = document.getElementById('policyBtn');
+    const rulesBtn = document.getElementById('rulesBtn');
+    const favoritesFilterBtn = document.getElementById('favoritesFilterBtn'); 
+
+    // New Info Section Elements
+    const helpLineSection = document.getElementById('helpLineSection');
+    const policySection = document.getElementById('policySection');
+    const rulesSection = document.getElementById('rulesSection');
+    const categoryContainer = document.getElementById('categoryContainer');
+    const searchContainer = document.getElementById('searchContainer');
+
+    // Ad Display Areas
+    const adTopDisplayArea = document.getElementById('adTopDisplayArea');
+    const adMiddleDisplayArea = document.getElementById('adMiddleDisplayArea');
+    const adBottomDisplayArea = document.getElementById('adBottomDisplayArea');
+
+    // Auth Modal Elements
+    const authModal = document.getElementById('authModal');
+    const authModalClose = document.getElementById('authModalClose');
+    const authModalTitle = document.getElementById('authModalTitle');
+    const authForm = document.getElementById('authForm');
+    const nameFormGroup = document.getElementById('nameFormGroup'); // New
+    const authName = document.getElementById('authName'); // New
+    const authEmail = document.getElementById('authEmail');
+    const authPassword = document.getElementById('authPassword');
+    const authError = document.getElementById('authError');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const authSubmitText = document.getElementById('authSubmitText');
+    const authSpinner = document.getElementById('authSpinner');
+    const authSwitchPrompt = document.getElementById('authSwitchPrompt');
+    const authSwitchLink = document.getElementById('authSwitchLink');
+    const loginBtn = document.getElementById('loginBtn');
+    const signupBtn = document.getElementById('signupBtn');
+    const authStatusContainer = document.getElementById('authStatusContainer');
+
+
+    // Global State Management (now using Firebase)
+    let currentUser = null; // Firebase user object
+    let currentUserId = null; // Firebase UID
+    let userName = null; // Firebase user's display name
+    let isUserBanned = false; // Flag for banned status
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    // Data from Firebase (global for caching)
+    let captions = [];
+    let categories = [];
+    let allComments = {}; // { captionId: { commentId: commentObject }, ... }
+    let userFavorites = {}; // { captionId: true, ... } for current user
+    let adSlots = {
+        adTop: { code: '', enabled: false },
+        adMiddle: { code: '', enabled: false },
+        adBottom: { code: '', enabled: false }
+    };
+    let isLoginMode = true; // State for auth modal: true for login, false for signup
+
+    // --- Firebase Data Fetching & Sync ---
+
+    // Function to fetch captions from Firebase
+    async function fetchCaptions() {
+        try {
+            const snapshot = await database.ref('captions').once('value');
+            const data = snapshot.val();
+            captions = data ? Object.values(data) : []; // Convert object of objects to array
+            console.log("Captions fetched:", captions.length);
+        } catch (error) {
+            console.error("Error fetching captions:", error);
+        }
+    }
+
+    // Function to fetch categories from Firebase
+    async function fetchCategories() {
+        try {
+            const snapshot = await database.ref('categories').once('value');
+            const data = snapshot.val();
+            categories = data ? Object.values(data) : [];
+            console.log("Categories fetched:", categories.length);
+            generateCategoryButtons();
+        } catch (error) {
+            console.error("Error fetching categories:", error);
+        }
+    }
+
+    // Function to fetch all comments from Firebase
+    async function fetchAllComments() {
+        try {
+            const snapshot = await database.ref('comments').once('value');
+            allComments = snapshot.val() || {};
+            console.log("Comments fetched:", Object.keys(allComments).length);
+        } catch (error) {
+            console.error("Error fetching comments:", error);
+        }
+    }
+
+    // Function to fetch ad slots from Firebase
+    async function fetchAdSlots() {
+        try {
+            const snapshot = await database.ref('adSlots').once('value');
+            adSlots = snapshot.val() || {
+                adTop: { code: '', enabled: false },
+                adMiddle: { code: '', enabled: false },
+                adBottom: { code: '', enabled: false }
+            };
+            console.log("Ad slots fetched:", adSlots);
+            loadAndDisplayAds();
+        } catch (error) {
+            console.error("Error fetching ad slots:", error);
+        }
+    }
+
+    // Function to fetch user-specific data (favorites, banned status)
+    async function fetchUserData(uid) {
+        try {
+            const snapshot = await database.ref(`users/${uid}`).once('value');
+            const userData = snapshot.val();
+            userFavorites = userData && userData.favorites ? userData.favorites : {};
+            isUserBanned = userData && userData.banned ? true : false;
+            console.log("User data fetched:", { favorites: Object.keys(userFavorites).length, banned: isUserBanned });
+        } catch (error) {
+            console.error("Error fetching user data:", error);
+            userFavorites = {};
+            isUserBanned = false;
+        }
+    }
+
+    // --- Helper functions ---
+
+    const isFavorited = (captionId) => currentUser && userFavorites[captionId];
+    // Convert comments object (from Firebase) to array for easier iteration
+    const getCommentsForCaption = (captionId) => Object.values(allComments[captionId] || {});
+
+    const escapeHtml = (text) => {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    };
+
+    function hideAllContentSections() {
+        grid.classList.add('hidden');
+        helpLineSection.classList.add('hidden');
+        policySection.classList.add('hidden');
+        rulesSection.classList.add('hidden');
+        categoryContainer.classList.add('hidden');
+        searchContainer.classList.add('hidden');
+    }
+
+    // --- Core Render Function ---
+    async function renderCaptions() {
+        hideAllContentSections();
+        grid.classList.remove('hidden');
+        categoryContainer.classList.remove('hidden');
+        searchContainer.classList.remove('hidden');
+        
+        grid.innerHTML = ''; // Clear existing captions
+
+        await fetchCaptions(); // Ensure captions are up-to-date
+        await fetchAllComments(); // Ensure comments are up-to-date
+        if (currentUser) {
+            await fetchUserData(currentUser.uid); // Ensure user favorites/banned status is up-to-date
+        }
+        
+        let filteredCaptions = captions;
+
+        if (activeCategory === 'Favorites') {
+            if (!currentUser) {
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <span class="emoji-large">🔒</span>
+                        <p>প্রিয় ক্যাপশন দেখতে, অনুগ্রহ করে লগইন করুন।</p>
+                    </div>`;
+                return;
+            }
+            filteredCaptions = captions.filter(cap => isFavorited(cap.id));
+        } else if (activeCategory !== 'all') {
+            filteredCaptions = captions.filter(cap => cap.category === activeCategory);
+        }
+
+        if (searchQuery) {
+            filteredCaptions = filteredCaptions.filter(cap => 
+                cap.text.toLowerCase().includes(searchQuery.toLowerCase())
+            );
+        }
+
+        if (filteredCaptions.length === 0) {
+            grid.innerHTML = `
+                <div class="no-results">
+                    <span class="emoji-large">🤷‍♂️</span>
+                    <p>আপনার পছন্দের কোনো ক্যাপশন পাওয়া যায়নি।</p>
+                </div>`;
+            return;
+        }
+
+        filteredCaptions.forEach((cap, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.style.animationDelay = `${index * 0.05}s`;
+            
+            const favoritedClass = isFavorited(cap.id) ? 'active' : '';
+            const currentComments = getCommentsForCaption(cap.id);
+            const canInteract = currentUser && !isUserBanned;
+
+            card.innerHTML = `
+                <div class="card-body">
+                    <div class="quote-icon">❝</div>
+                    <p class="card-text">${escapeHtml(cap.text)}</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge">${escapeHtml(cap.category)}</span>
+                    <div class="card-actions">
+                        <button class="action-btn favorite-btn ${favoritedClass}" data-id="${cap.id}" 
+                            onclick="toggleFavorite(this, '${cap.id}')" aria-label="Favorite this caption" 
+                            ${!canInteract ? 'disabled title="লগইন করুন বা আপনার অ্যাকাউন্ট ব্যান করা হয়েছে।"' : ''}>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                            </svg>
+                            <span>প্রিয়</span>
+                        </button>
+                        <button class="action-btn copy-btn" onclick="copyToClipboard(this)" aria-label="Copy caption to clipboard">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                            <span>কপি</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="comment-toggle-btn" data-id="${cap.id}" onclick="toggleCommentSection(this, '${cap.id}')"
+                    ${!canInteract ? 'disabled title="লগইন করুন বা আপনার অ্যাকাউন্ট ব্যান করা হয়েছে।"' : ''}>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.75 9.75 0 0 1-2.903-.555c-1.114-.64-2.313-1.001-3.77-.901M21 12c0-4.556-4.03-8.25-9-8.25S3 7.444 3 12c0 1.287.307 2.513.84 3.618-.415.759-.753 1.626-.976 2.679M21 12a9 9 0 0 1-9 9m-0-9a9 9 0 0 0-9-9" /></svg>
+                    <span>${currentComments.length > 0 ? `মন্তব্য দেখুন (${currentComments.length})` : 'মন্তব্য যোগ করুন'}</span>
+                </button>
+                <div class="comment-section" id="commentSection-${cap.id}">
+                    <ul class="comments-list" id="commentsList-${cap.id}">
+                        ${currentComments.length === 0 ? '<li class="comment-item">এখনও কোনো মন্তব্য নেই।</li>' : ''}
+                        ${currentComments.map(comment => {
+                            let itemHtml = `
+                                <li class="comment-item">
+                                    <strong>${comment.userName || (comment.userId ? comment.userId.substring(0, 8) + '...' : 'ব্যবহারকারী')}:</strong> ${escapeHtml(comment.text)}
+                                    <small>${new Date(comment.timestamp).toLocaleString('bn-BD')}</small>
+                                </li>`;
+                            if (comment.replies) {
+                                Object.values(comment.replies).forEach(reply => {
+                                    itemHtml += `
+                                        <li class="comment-item admin-reply">
+                                            <strong>${reply.userName || 'অ্যাডমিন'}:</strong> ${escapeHtml(reply.text)}
+                                            <small>${new Date(reply.timestamp).toLocaleString('bn-BD')}</small>
+                                        </li>`;
+                                });
+                            }
+                            return itemHtml;
+                        }).join('')}
+                    </ul>
+                    <div class="comment-input-area">
+                        <textarea class="comment-input" placeholder="আপনার মন্তব্য লিখুন..." rows="1" id="commentInput-${cap.id}" ${!canInteract ? 'disabled title="লগইন করুন বা আপনার অ্যাকাউন্ট ব্যান করা হয়েছে।"' : ''}></textarea>
+                        <button class="post-comment-btn" onclick="postComment('${cap.id}')" disabled ${!canInteract ? 'disabled title="লগইন করুন বা আপনার অ্যাকাউন্ট ব্যান করা হয়েছে।"' : ''}>পোস্ট করুন</button>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+            
+            const commentInput = document.getElementById(`commentInput-${cap.id}`);
+            const postButton = commentInput.nextElementSibling;
+            if (commentInput) {
+                commentInput.addEventListener('input', () => {
+                    postButton.disabled = commentInput.value.trim() === '' || !canInteract;
+                    commentInput.style.height = 'auto'; 
+                    commentInput.style.height = commentInput.scrollHeight + 'px'; 
+                });
+            }
+        });
+    }
+
+    // --- Action Functions ---
+
+    function fallbackCopyToClipboard(textToCopy, btn, originalHtml) {
+        const textarea = document.createElement('textarea');
+        textarea.value = textToCopy;
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        try {
+            document.execCommand('copy');
+            btn.classList.add('copied');
+            btn.innerHTML = `
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <span>কপি হয়েছে!</span>
+            `;
+            setTimeout(() => {
+                btn.classList.remove('copied');
+                btn.innerHTML = originalHtml;
+            }, 2000);
+        } catch (err) {
+            console.error('Fallback: Failed to copy text:', err);
+            alert('ক্যাপশন কপি করতে ব্যর্থ। অনুগ্রহ করে আবার চেষ্টা করুন বা ম্যানুয়ালি কপি করুন।');
+        } finally {
+            document.body.removeChild(textarea);
+        }
+    }
+
+    window.copyToClipboard = function(btn) {
+        const card = btn.closest('.card');
+        if (!card) {
+            console.error('Could not find parent card for copy button.');
+            return;
+        }
+
+        const cardTextElement = card.querySelector('.card-text');
+        if (!cardTextElement) {
+            console.error('Could not find card text element within the card.');
+            return;
+        }
+
+        const textToCopy = cardTextElement.innerText.trim();
+        const originalHtml = btn.innerHTML;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(textToCopy)
+                .then(() => {
+                    btn.classList.add('copied');
+                    btn.innerHTML = `
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        <span>কপি হয়েছে!</span>
+                    `;
+                    setTimeout(() => {
+                        btn.classList.remove('copied');
+                        btn.innerHTML = originalHtml;
+                    }, 2000);
+                })
+                .catch(err => {
+                    console.error('Failed to copy using Clipboard API:', err);
+                    fallbackCopyToClipboard(textToCopy, btn, originalHtml);
+                });
+        } else {
+            fallbackCopyToClipboard(textToCopy, btn, originalHtml);
+        }
+    };
+    
+    window.toggleFavorite = async function(btn, captionId) {
+        if (!currentUser) {
+            alert('প্রিয়তে যোগ করতে অনুগ্রহ করে লগইন করুন।');
+            showAuthModal(true);
+            return;
+        }
+        if (isUserBanned) {
+            alert('দুঃখিত! আপনাকে ব্যান করা হয়েছে, তাই আপনি এই কাজটি করতে পারবেন না।');
+            return;
+        }
+
+        try {
+            const userFavoritesRef = database.ref(`users/${currentUser.uid}/favorites`);
+            if (isFavorited(captionId)) {
+                await userFavoritesRef.child(captionId).remove();
+                delete userFavorites[captionId];
+                btn.classList.remove('active');
+            } else {
+                await userFavoritesRef.child(captionId).set(true);
+                userFavorites[captionId] = true;
+                btn.classList.add('active');
+            }
+            
+            if (activeCategory === 'Favorites') {
+                renderCaptions(); // Re-render to update the favorites list
+            }
+        } catch (error) {
+            console.error("Error toggling favorite:", error);
+            alert("প্রিয়তে যোগ/মুছে ফেলতে ব্যর্থ। অনুগ্রহ করে আবার চেষ্টা করুন।");
+        }
+    };
+
+    window.toggleCommentSection = function(btn, id) {
+        const commentSection = document.getElementById(`commentSection-${id}`);
+        const commentsList = document.getElementById(`commentsList-${id}`);
+
+        commentSection.classList.toggle('active');
+        if (commentSection.classList.contains('active')) {
+            btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.75 9.75 0 0 1-2.903-.555c-1.114-.64-2.313-1.001-3.77-.901M21 12c0-4.556-4.03-8.25-9-8.25S3 7.444 3 12c0 1.287.307 2.513.84 3.618-.415.759-.753 1.626-.976 2.679M21 12a9 9 0 0 1-9 9m-0-9a9 9 0 0 0-9-9" /></svg><span>মন্তব্য লুকান</span>`;
+            commentsList.scrollTop = commentsList.scrollHeight;
+        } else {
+            const currentComments = getCommentsForCaption(id);
+            btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.75 9.75 0 0 1-2.903-.555c-1.114-.64-2.313-1.001-3.77-.901M21 12c0-4.556-4.03-8.25-9-8.25S3 7.444 3 12c0 1.287.307 2.513.84 3.618-.415.759-.753 1.626-.976 2.679M21 12a9 9 0 0 1-9 9m-0-9a9 9 0 0 0-9-9" /></svg><span>${currentComments.length > 0 ? `মন্তব্য দেখুন (${currentComments.length})` : 'মন্তব্য যোগ করুন'}</span>`;
+        }
+    };
+
+    window.postComment = async function(captionId) {
+        if (!currentUser) {
+            alert('মন্তব্য পোস্ট করতে অনুগ্রহ করে লগইন করুন।');
+            showAuthModal(true);
+            return;
+        }
+        if (isUserBanned) {
+            alert('দুঃখিত! আপনাকে ব্যান করা হয়েছে, তাই আপনি এই কাজটি করতে পারবেন না।');
+            return;
+        }
+
+        const commentInput = document.getElementById(`commentInput-${captionId}`);
+        const commentText = commentInput.value.trim();
+
+        if (commentText) {
+            const commentsRef = database.ref(`comments/${captionId}`);
+            const newCommentRef = commentsRef.push(); // Generate a new unique key
+            const newComment = {
+                text: commentText,
+                timestamp: new Date().toISOString(),
+                userId: currentUser.uid,
+                userName: currentUser.displayName || currentUser.email.split('@')[0] // Use displayName or part of email
+            };
+
+            try {
+                await newCommentRef.set(newComment);
+                
+                // Refresh comments for the specific caption
+                await fetchAllComments();
+                
+                commentInput.value = ''; 
+                commentInput.style.height = 'auto'; 
+                commentInput.nextElementSibling.disabled = true; 
+                
+                const commentsList = document.getElementById(`commentsList-${captionId}`);
+                commentsList.innerHTML = ''; 
+                const updatedComments = getCommentsForCaption(captionId);
+
+                if (updatedComments.length === 0) {
+                    commentsList.innerHTML = '<li class="comment-item">এখনও কোনো মন্তব্য নেই।</li>';
+                } else {
+                    updatedComments.forEach(comment => {
+                        let itemHtml = `
+                            <li class="comment-item">
+                                <strong>${comment.userName || (comment.userId ? comment.userId.substring(0, 8) + '...' : 'ব্যবহারকারী')}:</strong> ${escapeHtml(comment.text)}
+                                <small>${new Date(comment.timestamp).toLocaleString('bn-BD')}</small>
+                            </li>`;
+                        if (comment.replies) {
+                            Object.values(comment.replies).forEach(reply => {
+                                itemHtml += `
+                                    <li class="comment-item admin-reply">
+                                        <strong>${reply.userName || 'অ্যাডমিন'}:</strong> ${escapeHtml(reply.text)}
+                                        <small>${new Date(reply.timestamp).toLocaleString('bn-BD')}</small>
+                                    </li>`;
+                            });
+                        }
+                        commentsList.innerHTML += itemHtml;
+                    });
+                }
+                commentsList.scrollTop = commentsList.scrollHeight; 
+
+                const commentToggleButton = document.querySelector(`.comment-toggle-btn[data-id="${captionId}"]`);
+                if (commentToggleButton) {
+                     commentToggleButton.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.75 9.75 0 0 1-2.903-.555c-1.114-.64-2.313-1.001-3.77-.901M21 12c0-4.556-4.03-8.25-9-8.25S3 7.444 3 12c0 1.287.307 2.513.84 3.618-.415.759-.753 1.626-.976 2.679M21 12a9 9 0 0 1-9 9m-0-9a9 9 0 0 0-9-9" /></svg><span>মন্তব্য দেখুন (${updatedComments.length})</span>`;
+                }
+            } catch (error) {
+                console.error("Error posting comment:", error);
+                alert("মন্তব্য পোস্ট করতে ব্যর্থ। অনুগ্রহ করে আবার চেষ্টা করুন।");
+            }
+        }
+    };
+
+    function generateCategoryButtons() {
+        // Clear existing dynamic category buttons (keep 'Show All' and 'Favorites')
+        const existingDynamicButtons = categoryContainer.querySelectorAll('.cat-btn:not([data-cat="all"]):not([data-cat="Favorites"])');
+        existingDynamicButtons.forEach(btn => btn.remove());
+
+        categories.forEach(cat => {
+            const button = document.createElement('button');
+            button.className = 'cat-btn';
+            button.setAttribute('data-cat', cat);
+            button.textContent = cat;
+            categoryContainer.insertBefore(button, favoritesFilterBtn);
+        });
+
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.removeEventListener('click', handleCategoryButtonClick);
+            btn.addEventListener('click', handleCategoryButtonClick);
+        });
+    }
+
+    function handleCategoryButtonClick() {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+
+        activeCategory = this.getAttribute('data-cat');
+        
+        this.style.transform = 'scale(0.95)';
+        setTimeout(() => this.style.transform = '', 100);
+
+        renderCaptions();
+        closeSidebar();
+    }
+
+    // --- Event Listeners ---
+
+    searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim();
+        renderCaptions();
+    });
+
+    themeToggle.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        const isDark = body.classList.contains('dark-mode');
+        localStorage.setItem('userThemePreference', isDark ? 'dark' : 'light');
+        themeToggle.textContent = isDark ? '☀️' : '🌙';
+    });
+
+    // Sidebar Functionality
+    function toggleSidebar() {
+        sidebar.classList.toggle('active');
+        hamburgerMenu.classList.toggle('active');
+        overlay.classList.toggle('active');
+        body.classList.toggle('menu-open');
+    }
+
+    function closeSidebar() {
+        sidebar.classList.remove('active');
+        hamburgerMenu.classList.remove('active');
+        overlay.classList.remove('active');
+        body.classList.remove('menu-open');
+    }
+
+    hamburgerMenu.addEventListener('click', toggleSidebar);
+    overlay.addEventListener('click', closeSidebar);
+
+
+    // New functions to show info sections
+    function showHelpLine() {
+        hideAllContentSections();
+        helpLineSection.classList.remove('hidden');
+        closeSidebar();
+    }
+
+    function showPolicy() {
+        hideAllContentSections();
+        policySection.classList.remove('hidden');
+        closeSidebar();
+    }
+
+    function showRules() {
+        hideAllContentSections();
+        rulesSection.classList.remove('hidden');
+        closeSidebar();
+    }
+
+    showAllCaptionsBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        activeCategory = 'all';
+        searchQuery = ''; 
+        searchInput.value = '';
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('.cat-btn[data-cat="all"]').classList.add('active');
+        renderCaptions();
+        closeSidebar();
+    });
+
+    showFavoritesBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        activeCategory = 'Favorites';
+        searchQuery = ''; 
+        searchInput.value = '';
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('.cat-btn[data-cat="Favorites"]').classList.add('active');
+        renderCaptions();
+        closeSidebar();
+    });
+
+    helpLineBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        showHelpLine();
+    });
+
+    policyBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        showPolicy();
+    });
+
+    rulesBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        showRules();
+    });
+
+
+    // --- Auth Modal & Firebase Auth Logic ---
+
+    function showAuthModal(isLogin = true) {
+        authModal.classList.add('active');
+        overlay.classList.add('active');
+        isLoginMode = isLogin;
+        updateAuthModalUI();
+        authError.textContent = ''; // Clear previous errors
+        authName.value = ''; // Clear name field
+        authEmail.value = '';
+        authPassword.value = '';
+        authEmail.focus();
+    }
+
+    function hideAuthModal() {
+        authModal.classList.remove('active');
+        overlay.classList.remove('active');
+    }
+
+    function updateAuthModalUI() {
+        if (isLoginMode) {
+            authModalTitle.textContent = 'লগইন';
+            authSubmitText.textContent = 'লগইন করুন';
+            authSwitchPrompt.textContent = 'অ্যাকাউন্ট নেই?';
+            authSwitchLink.textContent = 'রেজিস্টার করুন';
+            nameFormGroup.classList.add('hidden'); // Hide name field for login
+            authName.removeAttribute('required');
+        } else {
+            authModalTitle.textContent = 'রেজিস্টার';
+            authSubmitText.textContent = 'রেজিস্টার করুন';
+            authSwitchPrompt.textContent = 'ইতিমধ্যে অ্যাকাউন্ট আছে?';
+            authSwitchLink.textContent = 'লগইন করুন';
+            nameFormGroup.classList.remove('hidden'); // Show name field for registration
+            authName.setAttribute('required', 'true');
+        }
+    }
+
+    authModalClose.addEventListener('click', hideAuthModal);
+    overlay.addEventListener('click', () => {
+        // Only close auth modal if sidebar is not open
+        if (!sidebar.classList.contains('active')) {
+            hideAuthModal();
+        }
+    });
+
+    loginBtn.addEventListener('click', () => showAuthModal(true));
+    signupBtn.addEventListener('click', () => showAuthModal(false));
+    authSwitchLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        isLoginMode = !isLoginMode;
+        updateAuthModalUI();
+        authError.textContent = '';
+    });
+
+    authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        authError.textContent = '';
+        authSpinner.classList.add('active');
+        authSubmitBtn.disabled = true;
+
+        const name = authName.value.trim(); // For registration
+        const email = authEmail.value.trim();
+        const password = authPassword.value;
+
+        try {
+            if (isLoginMode) {
+                await auth.signInWithEmailAndPassword(email, password);
+            } else {
+                if (!name) {
+                    authError.textContent = 'অনুগ্রহ করে আপনার নাম দিন।';
+                    return;
+                }
+                const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+
+                // Set user's display name
+                await user.updateProfile({ displayName: name });
+
+                // Initialize user data in Realtime Database
+                await database.ref(`users/${user.uid}`).set({
+                    email: user.email,
+                    userName: name, // Store name in DB as well
+                    banned: false,
+                    favorites: {}
+                });
+            }
+            hideAuthModal(); // Auth state listener will handle UI update
+        } catch (error) {
+            console.error("Auth error:", error.code, error.message);
+            let errorMessage = "একটি অজানা ত্রুটি ঘটেছে।";
+            if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
+                errorMessage = 'ভুল ইমেইল বা পাসওয়ার্ড।';
+            } else if (error.code === 'auth/email-already-in-use') {
+                errorMessage = 'এই ইমেইলটি ইতিমধ্যেই ব্যবহৃত হয়েছে।';
+            } else if (error.code === 'auth/weak-password') {
+                errorMessage = 'পাসওয়ার্ডটি খুব দুর্বল (অন্তত ৬ অক্ষর)।';
+            } else if (error.code === 'auth/invalid-email') {
+                errorMessage = 'একটি বৈধ ইমেইল লিখুন।';
+            }
+            authError.textContent = errorMessage;
+        } finally {
+            authSpinner.classList.remove('active');
+            authSubmitBtn.disabled = false;
+        }
+    });
+
+    // Firebase Auth State Listener
+    auth.onAuthStateChanged(async (user) => {
+        if (user) {
+            currentUser = user;
+            currentUserId = user.uid;
+            userName = user.displayName; // Get display name from Firebase Auth
+            console.log("User logged in:", user.email, "DisplayName:", userName);
+            
+            // Display user info and logout button
+            authStatusContainer.innerHTML = `
+                <span class="user-info-display">স্বাগতম, ${escapeHtml(userName || user.email.split('@')[0])}!</span>
+                <button id="logoutBtn">লগআউট</button>
+            `;
+            document.getElementById('logoutBtn').addEventListener('click', async () => {
+                try {
+                    await auth.signOut();
+                    console.log("User logged out.");
+                } catch (error) {
+                    console.error("Error signing out:", error);
+                    alert("লগআউট করতে ব্যর্থ। অনুগ্রহ করে আবার চেষ্টা করুন।");
+                }
+            });
+
+            await fetchUserData(user.uid); // Fetch user specific data
+            renderCaptions(); // Re-render to show user-specific data (favorites, comment/favorite button states)
+
+        } else {
+            currentUser = null;
+            currentUserId = null;
+            userName = null;
+            isUserBanned = false;
+            userFavorites = {}; // Clear favorites on logout
+            console.log("User logged out.");
+
+            // Display login/signup buttons
+            authStatusContainer.innerHTML = `
+                <button id="loginBtn">লগইন</button>
+                <button id="signupBtn">রেজিস্টার</button>
+            `;
+            document.getElementById('loginBtn').addEventListener('click', () => showAuthModal(true));
+            document.getElementById('signupBtn').addEventListener('click', () => showAuthModal(false));
+            
+            renderCaptions(); // Re-render to clear user-specific data
+        }
+    });
+
+    // --- Ad Code functionality ---
+    function injectAdCode(container, adSlotData) {
+        container.innerHTML = '';
+        if (adSlotData && adSlotData.enabled && adSlotData.code) {
+            container.innerHTML = adSlotData.code;
+            const scripts = container.querySelectorAll('script');
+            scripts.forEach(script => {
+                const newScript = document.createElement('script');
+                if (script.src) {
+                    newScript.src = script.src;
+                } else {
+                    newScript.textContent = script.textContent;
+                }
+                // Important: remove existing script tags before re-adding to prevent duplicate execution
+                if (script.parentNode) {
+                    script.parentNode.removeChild(script);
+                }
+                container.appendChild(newScript);
+            });
+        }
+    }
+
+    function loadAndDisplayAds() {
+        injectAdCode(adTopDisplayArea, adSlots.adTop);
+        injectAdCode(adMiddleDisplayArea, adSlots.adMiddle);
+        injectAdCode(adBottomDisplayArea, adSlots.adBottom);
+    }
+
+    // --- Initial Load ---
+    async function initialLoad() {
+        const userThemePreference = localStorage.getItem('userThemePreference');
+        if (userThemePreference === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        } else {
+            body.classList.remove('dark-mode');
+            themeToggle.textContent = '🌙';
+        }
+
+        await fetchCategories(); // Must fetch categories before rendering buttons
+        await fetchAdSlots(); // Fetch and display ads
+
+        // renderCaptions will be called by onAuthStateChanged initially, or if no user, it will render public captions.
+        // It also handles fetching captions and comments.
+        // If no user is logged in, onAuthStateChanged will trigger renderCaptions with currentUser=null.
+        // If a user is logged in, onAuthStateChanged will trigger renderCaptions with currentUser=user, and fetchUserData.
+    }
+
+    initialLoad();
+
+    // Placeholder data initialization for Firebase (run once if database is empty)
+    // IMPORTANT: In a real application, you would typically seed this data via an admin panel or a separate script, not directly in the client app on every load.
+    // This is just to ensure the app has some data to display if the database is truly empty.
+    async function seedInitialFirebaseData() {
+        const captionsRef = database.ref('captions');
+        const categoriesRef = database.ref('categories');
+        const adSlotsRef = database.ref('adSlots');
+
+        const captionsSnapshot = await captionsRef.once('value');
+        if (!captionsSnapshot.exists()) {
+            console.log("Seeding initial captions...");
+            const defaultCaptions = [
+                { id: "cap001", text: "ভালোবাসা মানে শুধু কাছে থাকা নয়, দূরে থেকেও অনুভব করা।", category: "Love" },
+                { id: "cap002", text: "তুমি আমার সেই গল্প, যা আমি কাউকে বলতে চাই না।", category: "Love" },
+                { id: "cap003", text: "এক জীবনে তোমাকে পাওয়াটাই আমার সবচেয়ে বড় পাওয়া।", category: "Love" },
+                { id: "cap004", text: "তোমার হাসিতেই আমি আমার পৃথিবী খুঁজে পাই।", category: "Love" },
+                { id: "cap005", text: "ভালোবাসা সুন্দর, যদি মানুষটা সঠিক হয়।", category: "Love" },
+                { id: "cap006", text: "হাজার ভিড়ের মাঝেও আমার চোখ শুধু তোমাকেই খোঁজে।", category: "Love" },
+                
+                { id: "cap007", text: "হাসির আড়ালে লুকানো কষ্টগুলো কেউ দেখতে পায় না।", category: "Sad" },
+                { id: "cap008", text: "কাউকে খুব বেশি গুরুত্ব দিলে, নিজের গুরুত্ব কমে যায়।", category: "Sad" },
+                { id: "cap009", text: "সবাই ভালো থাকার অভিনয় করতে পারে, কিন্তু সবাই ভালো থাকতে পারে না।", category: "Sad" },
+                { id: "cap010", text: "মাঝে মাঝে একা থাকাই সব থেকে বড় শান্তি।", category: "Sad" },
+                { id: "cap011", text: "ভুল মানুষের সাথে থাকার চেয়ে একা থাকা অনেক ভালো।", category: "Sad" },
+                { id: "cap012", text: "চোখের জল সবাই দেখে, কিন্তু হৃদয়ের কান্না কেউ শোনে না।", category: "Sad" },
+
+                { id: "cap013", text: "টাকা পয়সা হাতের ময়লা, তাই আমি হাত ধুই না।", category: "Funny" },
+                { id: "cap014", text: "পড়াশোনা করতে বসলেই রাজ্যের ঘুম চোখে এসে ভিড় করে।", category: "Funny" },
+                { id: "cap015", text: "আমার লাইফটা একটা সিরিয়াল, শুধু ড্রামা আর ড্রামা।", category: "Funny" },
+                { id: "cap016", text: "মানুষ প্রেমে পড়লে কবি হয়, আর ছ্যাকা খেলে গায়ক।", category: "Funny" },
+                { id: "cap017", text: "ডায়েট করি না, কারণ আমি জানি খাবার কষ্ট পাবে।", category: "Funny" },
+                { id: "cap018", text: "বিয়ে করা আর মোবাইল আপডেট দেওয়া একই, দুটোর পরেই সমস্যা বাড়ে।", category: "Funny" },
+
+                { id: "cap019", text: "আমি খারাপ না, শুধু সবার সাথে ভালো ব্যবহার করি না।", category: "Attitude" },
+                { id: "cap020", text: "আমার স্টাইল আর অ্যাটিটিউড, দুটোই আমার নিজস্ব।", category: "Attitude" },
+                { id: "cap021", text: "হিংসা করে লাভ নেই, আমার মতো হতে পারবে না।", category: "Attitude" },
+                { id: "cap022", text: "রাজা হতে হলে সিংহের মতো কলিজা থাকা লাগে।", category: "Attitude" },
+                { id: "cap023", text: "আমাকে বুঝতে যেও না, কঠিন অংকের মতো আটকে যাবে।", category: "Attitude" },
+                { id: "cap024", text: "কারো অপশনের চেয়ে নিজের প্রায়োরিটি হওয়া বেশি জরুরি।", category: "Attitude" },
+
+                { id: "cap025", text: "বন্ধু মানে সুখ-দুঃখের ভাগীদার।", category: "Friendship" },
+                { id: "cap026", text: "আয়না আর বন্ধু একই রকম হওয়া উচিত, কারণ আয়না কখনো মিথ্যা বলে না।", category: "Friendship" },
+                { id: "cap027", text: "ভালো বন্ধু হলো তারা, যারা তোমার পাগলামিগুলোও সাপোর্ট করে।", category: "Friendship" },
+                { id: "cap028", text: "ভালোবাসা বদলাতে পারে, কিন্তু সত্যিকারের বন্ধুত্ব কখনো বদলায় না।", category: "Friendship" },
+                { id: "cap029", text: "দোস্ত তুই ছাড়া লাইফটা পুরোই বোরিং।", category: "Friendship" },
+                { id: "cap030", text: "বন্ধু যখন শত্রু হয়, তখন সে সব থেকে ভয়ংকর হয়।", category: "Friendship" }
+            ];
+            const captionsObject = {};
+            defaultCaptions.forEach(cap => { captionsObject[cap.id] = cap; });
+            await captionsRef.set(captionsObject);
+        }
+
+        const categoriesSnapshot = await categoriesRef.once('value');
+        if (!categoriesSnapshot.exists()) {
+            console.log("Seeding initial categories...");
+            await database.ref('categories').set({
+                "cat1": "Love",
+                "cat2": "Sad",
+                "cat3": "Funny",
+                "cat4": "Attitude",
+                "cat5": "Friendship"
+            });
+        }
+
+        const adSlotsSnapshot = await adSlotsRef.once('value');
+        if (!adSlotsSnapshot.exists()) {
+            console.log("Seeding initial ad slots (disabled)...");
+            await adSlotsRef.set({
+                adTop: { code: '<div style="background-color:#ffeeba; padding:15px; border-radius:10px; border:1px solid #ffcd38;">বিজ্ঞাপন টপ!</div>', enabled: false },
+                adMiddle: { code: '<div style="background-color:#d4edda; padding:15px; border-radius:10px; border:1px solid #28a745;">বিজ্ঞাপন মিডল!</div>', enabled: false },
+                adBottom: { code: '<div style="background-color:#cce5ff; padding:15px; border-radius:10px; border:1px solid #007bff;">বিজ্ঞাপন বটম!</div>', enabled: false }
+            });
+        }
+    }
+
+    // Uncomment the line below to run the seed function ONCE if your database is empty.
+    // Make sure to comment it out or remove it after the first run to prevent overwriting data.
+    // seedInitialFirebaseData();
+
+</script>
+</body>
+</html>
